@@ -1,0 +1,52 @@
+# Inställningar för adminsidan (Sveltia CMS)
+# ÄNDRA raden "repo" till ert GitHub-användarnamn och reponamn, t.ex. "pappa-anders/konstigatilda"
+
+backend:
+  name: github
+  repo: tildaasjolander-stack/konstigatilda
+  branch: main
+  commit_messages:
+    update: "Uppdaterade {{slug}}"
+    uploadMedia: "Laddade upp {{path}}"
+
+media_folder: bilder
+public_folder: /bilder
+
+site_url: https://konstigatilda.se
+display_url: https://konstigatilda.se
+
+collections:
+  - name: sidan
+    label: Hemsidan
+    files:
+      - name: galleri
+        label: Galleri (tavlor)
+        file: content/galleri.json
+        format: json
+        fields:
+          - name: tavlor
+            label: Tavlor
+            label_singular: tavla
+            widget: list
+            add_to_top: true
+            summary: "{{fields.titel}}"
+            fields:
+              - { name: bild, label: Foto på tavlan, widget: image }
+              - { name: titel, label: Titel, widget: string, required: false }
+              - { name: teknik, label: "Teknik (t.ex. akryl på duk)", widget: string, required: false }
+              - { name: storlek, label: "Storlek (t.ex. 40 × 50 cm)", widget: string, required: false }
+              - { name: ar, label: År, widget: string, required: false }
+              - { name: toppbild, label: Visa som stor bild överst på sidan, widget: boolean, default: false, required: false }
+
+      - name: om
+        label: Om Tilda och kontakt
+        file: content/om.json
+        format: json
+        fields:
+          - { name: text, label: Text om Tilda, widget: text }
+          - { name: foto, label: Foto på Tilda eller ateljén, widget: image, required: false }
+          - { name: epost, label: E-postadress som visas på sidan, widget: string, required: false }
+          - { name: instagram, label: Instagram-namn (utan @), widget: string, required: false }
+          - { name: struktur_galleri, label: "Penseldrag i rutan Galleri (närbild på en tavla, gärna rosa)", widget: image, required: false }
+          - { name: struktur_om, label: "Penseldrag i rutan Om Tilda (närbild på en tavla, gärna lila)", widget: image, required: false }
+          - { name: struktur_vag, label: "Penseldrag i den målade vågen (närbild på en tavla, gärna gul)", widget: image, required: false }

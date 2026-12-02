@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konst-iga Tilda</title>
+<meta name="description" content="Tavlor och målningar av Tilda Sjölander Berntsson.">
+<meta name="theme-color" content="#E5CEC2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,100;1,9..144,300..900,100&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #F9ECE6;
+    --banner: #E5CEC2;
+    --banner-2: #DCC0B3;
+    --ink: #4A2C2E;
+    --muted: #7A5A5C;
+    --rasp: #C0335F;
+    --cream: #FFF6EE;
+    --btn: #5B3535;
+    --btn-2: #432526;
+    --serif: 'Fraunces', Georgia, serif;
+    --tex-rosa: url("/bilder/strukturer/rosa.jpg");
+    --tex-lila: url("/bilder/strukturer/lila.jpg");
+    --tex-guld: url("/bilder/strukturer/guld.jpg");
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Jost, system-ui, sans-serif; color: var(--ink); background: var(--page); overflow-x: hidden; font-variation-settings: "SOFT" 100; }
+  a { color: var(--rasp); }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+  @media (max-width: 640px) { .wrap { padding: 0 18px; } }
+
+  /* Snö: över bakgrunden men bakom bilder och text */
+  .snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .snow i { position: absolute; top: -10px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 2px rgba(255,255,255,0.75); animation: fall linear infinite; }
+  @keyframes fall { to { transform: translate3d(var(--dx, 20px), 105vh, 0); } }
+  .above { position: relative; z-index: 2; }
+
+  /* Banner */
+  header.bar { position: sticky; top: 0; z-index: 40; background: var(--banner); }
+  header.bar .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; min-height: 72px; padding-top: 8px; padding-bottom: 8px; }
+  .logo { font-family: var(--serif); font-weight: 700; font-size: 30px; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; line-height: 1; }
+  .logo em { color: var(--rasp); font-weight: 400; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  nav a { padding: 12px 14px; color: var(--ink); text-decoration: none; font-family: var(--serif); font-size: 19px; }
+  nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+
+  /* Himmel */
+  .sky {
+    position: relative; padding: 64px 0 150px; text-align: center;
+    background:
+      radial-gradient(ellipse 40% 30% at 30% 35%, rgba(255,235,238,0.55), transparent 70%),
+      radial-gradient(ellipse 30% 25% at 62% 25%, rgba(255,240,244,0.5), transparent 70%),
+      radial-gradient(ellipse 35% 30% at 80% 60%, rgba(238,222,250,0.45), transparent 70%),
+      linear-gradient(100deg, #EE9FB5 0%, #F5B8C8 30%, #F7C5CE 48%, #E5BCDD 70%, #CDAAE0 100%);
+  }
+  .sky::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 170px; background: linear-gradient(180deg, rgba(249,236,230,0), var(--page)); }
+  .sky-inner { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .sky h1 { margin: 0; font-family: var(--serif); font-weight: 800; font-size: clamp(64px, 10vw, 136px); line-height: 0.92; letter-spacing: -0.035em; color: var(--cream); text-shadow: 0 2px 2px rgba(150,60,90,0.12), 0 6px 30px rgba(170,70,100,0.28); }
+  .sky h1 .iga { font-style: italic; font-weight: 500; color: var(--rasp); text-shadow: 0 0 24px rgba(255,240,244,0.6); }
+  .sky .lead { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(21px, 2.4vw, 30px); color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 14px 32px; border-radius: 999px; font-family: var(--serif); font-size: 20px; text-decoration: none; transition: transform .3s, background .3s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-dark { background: var(--btn); color: var(--cream); }
+  .btn-dark:hover { background: var(--btn-2); }
+  .btn-line { border: 1px solid var(--btn); color: var(--btn); }
+
+  /* Två målade plattor */
+  .tiles { margin-top: -120px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .tile {
+    position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+    min-height: 300px; padding: 28px 32px; border-radius: 14px; overflow: hidden; text-decoration: none; color: var(--cream);
+    border: 4px solid rgba(255,246,238,0.85); box-shadow: 0 20px 50px -24px rgba(120,50,70,0.45);
+  }
+  .tile .bg { position: absolute; inset: -4%; background-size: cover; background-position: center; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .tile.t1 .bg { background-image: var(--tex-rosa); }
+  .tile.t2 .bg { background-image: var(--tex-lila); }
+  .tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(110,40,70,0.18)); }
+  .tile:hover .bg { transform: scale(1.05); }
+  .tile .label, .tile svg { position: relative; z-index: 1; }
+  .tile .label { font-family: var(--serif); font-weight: 700; font-size: clamp(42px, 4.6vw, 62px); line-height: 1; letter-spacing: -0.02em; text-shadow: 0 2px 16px rgba(90,30,50,0.35); }
+  .tile svg { flex: none; transition: transform .4s; filter: drop-shadow(0 2px 8px rgba(90,30,50,0.35)); }
+  .tile:hover svg { transform: translateX(6px); }
+  @media (max-width: 640px) { .tile { min-height: 200px; padding: 20px 22px; } .tiles { margin-top: -90px; } .wave { height: 110px; } }
+
+  /* Målad våg */
+  .wave { position: relative; z-index: 2; height: 170px; margin-top: 40px;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 170' preserveAspectRatio='none'%3E%3Cpath d='M0 70 C240 20 520 10 760 56 C1000 102 1220 98 1440 40 L1440 126 C1220 160 980 168 740 134 C500 100 260 112 0 146 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 170' preserveAspectRatio='none'%3E%3Cpath d='M0 70 C240 20 520 10 760 56 C1000 102 1220 98 1440 40 L1440 126 C1220 160 980 168 740 134 C500 100 260 112 0 146 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+  .wave .w-guld, .wave .w-rosa { position: absolute; inset: 0; background-size: cover; background-position: center; background-repeat: no-repeat; }
+  .wave .w-guld { background-image: var(--tex-guld); }
+  .wave .w-rosa { background-image: var(--tex-rosa); -webkit-mask-image: linear-gradient(90deg, #000 35%, transparent 70%); mask-image: linear-gradient(90deg, #000 35%, transparent 70%); }
+
+  /* Galleri */
+  .heading { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(42px, 5vw, 64px); letter-spacing: -0.025em; color: var(--ink); }
+  .heading em { font-weight: 400; color: var(--rasp); }
+  section.gallery { padding-top: 70px; padding-bottom: 110px; text-align: center; }
+  .subheading { margin: 10px auto 56px; color: var(--muted); font-family: var(--serif); font-style: italic; font-size: 20px; max-width: 46ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 48px 36px; text-align: center; }
+  .work { position: relative; z-index: 2; margin: 0; display: flex; flex-direction: column; gap: 16px; }
+  .wall { all: unset; cursor: zoom-in; position: relative; display: block; aspect-ratio: 1 / 1.05; border-radius: 14px; overflow: hidden; background: linear-gradient(180deg, #FFF9F5 0%, #FFF9F5 86%, #EED8CC 86%, #E6CDBF 100%); box-shadow: 0 16px 40px -26px rgba(120,50,70,0.4); }
+  .wall:focus-visible { outline: 2px solid var(--rasp); outline-offset: 4px; }
+  .area { position: absolute; inset: 8% 13% 17%; container-type: size; display: flex; align-items: center; justify-content: center; }
+  .frame { background: #fff; padding: 14px; border: 6px solid #2E1E1F; box-shadow: 0 18px 30px -14px rgba(0,0,0,0.4), 0 2px 4px rgba(0,0,0,0.12); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .wall:hover .frame { transform: translateY(-6px) rotate(-0.6deg); }
+  .frame img { width: auto; height: auto; max-width: calc(100cqw - 40px); max-height: calc(100cqh - 40px); min-width: 40px; min-height: 40px; }
+  .work .title { font-family: var(--serif); font-size: 21px; }
+  .work .meta { color: var(--muted); font-size: 14px; }
+  .empty { grid-column: 1 / -1; padding: 60px 24px; font-family: var(--serif); font-style: italic; font-size: 26px; color: var(--muted); }
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Om Tilda */
+  .about { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 64px; align-items: center; padding-bottom: 120px; }
+  .about-photo { flex: 0 1 420px; min-width: 0; aspect-ratio: 4 / 5; position: relative; overflow: hidden; border-radius: 14px; border: 4px solid rgba(255,246,238,0.9); background: var(--tex-lila) center / cover; box-shadow: 0 20px 50px -24px rgba(120,50,70,0.45); }
+  .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .about-photo .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px; font-family: var(--serif); font-weight: 700; font-size: 30px; color: var(--cream); text-shadow: 0 2px 14px rgba(90,30,50,0.4); }
+  .about-text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .about-text p { margin: 0; font-family: var(--serif); font-weight: 300; font-size: clamp(20px, 2vw, 24px); line-height: 1.6; max-width: 42ch; white-space: pre-line; }
+  .signature { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 42px; color: var(--rasp); }
+
+  /* Kontakt: samma himmel som toppen */
+  section.contact { position: relative; padding: 120px 0; text-align: center; background: linear-gradient(100deg, #EE9FB5 0%, #F5B8C8 35%, #E5BCDD 70%, #CDAAE0 100%); }
+  section.contact::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 120px; background: linear-gradient(180deg, var(--page), rgba(249,236,230,0)); }
+  section.contact .inner { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  section.contact h2 { margin: 0; font-family: var(--serif); font-weight: 800; font-size: clamp(60px, 9vw, 124px); line-height: 0.95; letter-spacing: -0.035em; color: var(--cream); text-shadow: 0 6px 30px rgba(170,70,100,0.3); }
+  section.contact p { margin: 0; font-family: var(--serif); font-style: italic; font-size: 23px; max-width: 38ch; color: var(--ink); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .btn-light { background: rgba(255,246,238,0.92); color: var(--btn); }
+
+  footer { position: relative; z-index: 2; background: var(--banner); color: var(--ink); font-size: 14px; letter-spacing: 0.03em; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 24px; padding-bottom: 28px; }
+
+  /* Lightbox */
+  dialog { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
+  dialog::backdrop { background: rgba(249,236,230,0.96); backdrop-filter: blur(6px); }
+  .lb { display: flex; flex-direction: column; gap: 16px; align-items: center; }
+  .lb img { max-width: 92vw; max-height: 80vh; width: auto; height: auto; box-shadow: 0 30px 60px -20px rgba(90,30,50,0.45); }
+  .lb-caption { text-align: center; color: var(--ink); }
+  .lb-caption .title { font-family: var(--serif); font-style: italic; font-size: 26px; }
+  .lb-caption .meta { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .lb-close { position: fixed; top: 20px; right: 20px; width: 50px; height: 50px; border-radius: 50%; border: 0; background: var(--btn); color: var(--cream); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .snow { display: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top">Konst<em>-iga</em> Tilda</a>
+    <nav aria-label="Huvudmeny">
+      <a href="#galleri">Galleri</a>
+      <a href="#om">Om Tilda</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="sky">
+    <div class="sky-inner above wrap">
+      <h1>Konst<span class="iga">-iga</span><br>Tilda</h1>
+      <p class="lead">Målningar av Tilda Sjölander Berntsson</p>
+      <a class="btn btn-dark" href="#galleri">Se galleriet</a>
+    </div>
+  </section>
+
+  <div class="tiles wrap above">
+    <a class="tile t1" href="#galleri">
+      <div class="bg" id="tex-galleri"></div>
+      <span class="label">Galleri</span>
+      <svg aria-hidden="true" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+    </a>
+    <a class="tile t2" href="#om">
+      <div class="bg" id="tex-om"></div>
+      <span class="label">Om Tilda</span>
+      <svg aria-hidden="true" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+
+  <div class="wave" aria-hidden="true"><div class="w-guld" id="tex-vag"></div><div class="w-rosa"></div></div>
+
+  <section class="gallery wrap" id="galleri">
+    <h2 class="heading above">Galleri</h2>
+    <p class="subheading above">Varje tavla är målad för hand och finns bara i ett exemplar. Klicka för att se den större.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="about wrap" id="om">
+    <div class="about-photo" id="about-photo"><div class="ph">Foto på Tilda</div></div>
+    <div class="about-text">
+      <h2 class="heading">Om <em>Tilda</em></h2>
+      <p id="about-text">Jag heter Tilda Sjölander Berntsson och målar under namnet Konst-iga Tilda.</p>
+      <span class="signature">— Tilda</span>
+    </div>
+  </section>
+
+  <section class="contact" id="kontakt">
+    <div class="wrap inner above">
+      <h2>Säg hej!</h2>
+      <p>Vill du fråga om en tavla eller bara säga vad du tycker? Hör av dig.</p>
+      <div class="buttons" id="contact-buttons"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Tilda Sjölander Berntsson</span>
+    <span>Alla bilder tillhör konstnären</span>
+  </div>
+</footer>
+
+<dialog id="lightbox" aria-label="Tavla i stort format">
+  <button class="lb-close" id="lb-close" aria-label="Stäng">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="lb">
+    <img id="lb-img" alt="">
+    <div class="lb-caption"><div class="title" id="lb-title"></div><div class="meta" id="lb-meta"></div></div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var ICON_MAIL = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+  var ICON_IG = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8"/></svg>';
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+  function metaLine(t) { return [t.teknik, t.storlek, t.ar].filter(Boolean).join(' · '); }
+  function load(url) {
+    return fetch(url, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+  }
+  function cssUrl(u) { return 'url("' + String(u).replace(/"/g, '%22') + '")'; }
+
+  // Snö i bakgrunden
+  if (!reduce) {
+    var box = document.getElementById('snow');
+    var count = window.innerWidth < 640 ? 22 : 44;
+    for (var i = 0; i < count; i++) {
+      var s = document.createElement('i');
+      var size = 1.5 + Math.random() * 3;
+      s.style.width = s.style.height = size + 'px';
+      s.style.left = (Math.random() * 100) + 'vw';
+      s.style.opacity = (0.4 + Math.random() * 0.55).toFixed(2);
+      s.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+      s.style.animationDuration = (12 + Math.random() * 18) + 's';
+      s.style.animationDelay = (-Math.random() * 30) + 's';
+      box.appendChild(s);
+    }
+  }
+
+  // Mjuk intoning
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' }) : null;
+  function reveal(n) { if (io && !reduce) { n.classList.add('reveal'); io.observe(n); } }
+
+  // Lightbox
+  var lb = document.getElementById('lightbox');
+  function openLightbox(t) {
+    var img = document.getElementById('lb-img');
+    img.src = t.bild;
+    img.alt = t.titel || 'Tavla av Tilda';
+    document.getElementById('lb-title').textContent = t.titel || '';
+    document.getElementById('lb-meta').textContent = metaLine(t);
+    lb.showModal();
+  }
+  document.getElementById('lb-close').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+
+  // Galleri
+  load('/content/galleri.json').then(function (data) {
+    var tavlor = (data.tavlor || []).filter(function (t) { return t && t.bild; });
+    var grid = document.getElementById('grid');
+    grid.innerHTML = '';
+    if (!tavlor.length) {
+      grid.appendChild(el('div', 'empty above', 'Snart hänger det tavlor här …'));
+      return;
+    }
+    tavlor.forEach(function (t, i) {
+      var fig = el('figure', 'work');
+      var btn = el('button', 'wall');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'Visa ' + (t.titel || 'tavlan') + ' i stort format');
+      var frame = el('div', 'frame');
+      var img = el('img');
+      img.src = t.bild;
+      img.alt = t.titel || 'Tavla av Tilda';
+      img.loading = i < 3 ? 'eager' : 'lazy';
+      frame.appendChild(img);
+      var area = el('div', 'area');
+      area.appendChild(frame);
+      btn.appendChild(area);
+      btn.addEventListener('click', function () { openLightbox(t); });
+      fig.appendChild(btn);
+      var cap = el('figcaption');
+      if (t.titel) cap.appendChild(el('div', 'title', t.titel));
+      var m = metaLine(t);
+      if (m) cap.appendChild(el('div', 'meta', m));
+      if (cap.childNodes.length) fig.appendChild(cap);
+      grid.appendChild(fig);
+      reveal(fig);
+    });
+  });
+
+  // Om Tilda, kontakt och egna penseldrag
+  load('/content/om.json').then(function (om) {
+    if (om.text) document.getElementById('about-text').textContent = om.text;
+    if (om.foto) {
+      var box = document.getElementById('about-photo');
+      box.innerHTML = '';
+      var img = el('img');
+      img.src = om.foto;
+      img.alt = 'Tilda';
+      box.appendChild(img);
+    }
+    if (om.struktur_galleri) document.getElementById('tex-galleri').style.backgroundImage = cssUrl(om.struktur_galleri);
+    if (om.struktur_om) document.getElementById('tex-om').style.backgroundImage = cssUrl(om.struktur_om);
+    if (om.struktur_vag) document.getElementById('tex-vag').style.backgroundImage = cssUrl(om.struktur_vag);
+
+    var btns = document.getElementById('contact-buttons');
+    if (om.epost) {
+      var a = el('a', 'btn btn-dark');
+      a.href = 'mailto:' + om.epost;
+      a.innerHTML = ICON_MAIL;
+      a.appendChild(document.createTextNode(om.epost));
+      btns.appendChild(a);
+    }
+    var ig = (om.instagram || '').replace(/^@/, '').trim();
+    if (ig) {
+      var b = el('a', 'btn btn-light');
+      b.href = 'https://www.instagram.com/' + encodeURIComponent(ig) + '/';
+      b.rel = 'noopener';
+      b.innerHTML = ICON_IG;
+      b.appendChild(document.createTextNode('@' + ig));
+      btns.appendChild(b);
+    }
+  });
+
+  reveal(document.querySelector('.about'));
+})();
+</script>
+</body>
+</html>
