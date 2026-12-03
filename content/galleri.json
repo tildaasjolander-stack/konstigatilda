@@ -1,3 +1,60 @@
 {
-  "tavlor": []
+  "tavlor": [
+    {
+      "bild": "/bilder/IMG_6194.jpg",
+      "titel": "Red Porsche Girl",
+      "teknik": "Akryl på canvas",
+      "storlek": "50 x 70 cm",
+      "ar": "2026",
+      "toppbild": false
+    },
+    {
+      "bild": "/bilder/IMG_0479.jpg",
+      "titel": "Her Many Forms",
+      "teknik": "Aktryl på canvas",
+      "storlek": "100 x 100 cm",
+      "ar": "2026",
+      "toppbild": true
+    },
+    {
+      "bild": "/bilder/IMG_6186.jpg",
+      "titel": "Vintage Golden",
+      "teknik": "Akryl på canvas",
+      "storlek": "40 x 50 cm",
+      "ar": "2024",
+      "toppbild": false
+    },
+    {
+      "bild": "/bilder/IMG_6190.jpg",
+      "titel": "Intertwined",
+      "teknik": "Akryl på canvas",
+      "storlek": "30 x 40 cm",
+      "ar": "2024",
+      "toppbild": false
+    },
+    {
+      "bild": "/bilder/IMG_6189.jpg",
+      "titel": "Seeing Triple",
+      "teknik": "Akryl på canvas",
+      "storlek": "40 x 40",
+      "ar": "2025",
+      "toppbild": false
+    },
+    {
+      "bild": "/bilder/IMG_6188.jpg",
+      "titel": "Merged",
+      "teknik": "Akryl på canvas",
+      "storlek": "30 x 60 cm",
+      "ar": "2024",
+      "toppbild": false
+    },
+    {
+      "bild": "/bilder/IMG_6192.jpg",
+      "titel": "Frost",
+      "teknik": "Akryl på canvas",
+      "storlek": "40 x 50 cm",
+      "ar": "2024",
+      "toppbild": false
+    }
+  ]
 }
